@@ -20,11 +20,12 @@
 ```
 jestar/
 ├── apps/                         # 所有应用，一个目录 = 一个子项目
-│   ├── island/                   # :island（独立 git 仓库 / submodule）
+│   ├── island/                   # :island（Spring Boot 4.1，独立 git 仓库 / submodule）
 │   │   ├── build.gradle.kts
 │   │   └── src/
-│   │       ├── main/java/com/center/island/App.java
-│   │       └── test/java/com/center/island/AppTest.java
+│   │       ├── main/java/com/center/island/IslandApplication.java
+│   │       ├── main/resources/application.yml
+│   │       └── test/java/com/center/island/IslandApplicationTest.java
 │   └── whirlwind/                # :whirlwind（独立 git 仓库 / submodule）
 │       ├── build.gradle.kts
 │       └── src/
@@ -57,10 +58,14 @@ jestar/
 ```sh
 ./gradlew projects              # 列出所有子项目
 ./gradlew build                 # 构建全部应用
-./gradlew :island:run           # 运行指定应用
+./gradlew :island:bootRun       # 运行 island（Spring Boot）
+./gradlew :island:bootJar       # 打包 island 可执行 jar
 ./gradlew :island:test          # 运行指定应用的测试
 ./gradlew :whirlwind:run
 ./gradlew :whirlwind:test
 ```
+
+> `island` 使用 Spring Boot 4.1 + MyBatis + Flyway；其他应用仍是普通 Java 应用，
+> 继续使用 `run` 任务。
 
 首次使用或依赖变更后可用 `./gradlew --refresh-dependencies` 强制刷新依赖。

@@ -1,6 +1,7 @@
 // 根项目只声明插件版本、不应用；各子项目按需在自身的 build.gradle.kts 里 apply。
 plugins {
     alias(libs.plugins.kotlin.jvm) apply false
+    alias(libs.plugins.spring.boot) apply false
 }
 
 subprojects {

@@ -140,9 +140,71 @@ class AppTest {
 
 ```sh
 ./gradlew projects            # 应能看到新增的 :norwester
-./gradlew :norwester:run      # 运行
+./gradlew :norwester:run      # 运行（普通 Java 应用）
 ./gradlew :norwester:build    # 构建 + 测试
 ```
+
+> Spring Boot 应用用 `./gradlew :<name>:bootRun` 启动、`./gradlew :<name>:bootJar` 打包；
+> 普通应用继续用 `./gradlew :<name>:run`。
+
+---
+
+## 如果要写 Spring Boot 应用
+
+Spring Boot 应用同样使用 `build.gradle.kts` + 源码，但改用 `java` + `org.springframework.boot`
+插件，并用 Gradle 原生 BOM 管理版本（不再使用 `application` 插件）：
+
+```kotlin
+plugins {
+    java
+    alias(libs.plugins.spring.boot)
+}
+
+group = "com.center"
+version = "1.0.0"
+
+dependencies {
+    implementation(platform(libs.spring.boot.bom))
+    implementation(libs.spring.boot.starter.webmvc)
+
+    testImplementation(libs.spring.boot.starter.test)
+    testRuntimeOnly(libs.junit.platform.launcher)
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+springBoot {
+    mainClass.set("com.center.norwester.NorwesterApplication")
+}
+```
+
+入口类：
+
+```java
+package com.center.norwester;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class NorwesterApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(NorwesterApplication.class, args);
+    }
+}
+```
+
+注意：
+
+- Boot 插件自动提供 `bootRun` / `bootJar`，取代 `application` 插件的 `run`。
+- 不需要 `application` 插件，也不在 `application {}` 里配置 `mainClass`；
+  改用 `springBoot { mainClass.set(...) }`。
+- Spring Boot 依赖版本通过 `implementation(platform(libs.spring.boot.bom))` 统一管理，
+  不引入 `io.spring.dependency-management`。
 
 ---
 

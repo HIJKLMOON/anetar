@@ -228,6 +228,42 @@ import com.center.common.Friend;
 > 为什么不直接依赖 `:whirlwind`？因为 `:whirlwind` 是**应用**（`application` 插件 + `main`），
 > 把它当库依赖语义混乱。公共代码应放在 `java-library` 模块（`packages/`）里。
 
+### 3.4 Spring Boot 应用（island）
+
+`apps/island` 是 Spring Boot 应用，使用 `java` + `org.springframework.boot` 插件：
+
+```kotlin
+plugins {
+    java
+    alias(libs.plugins.spring.boot)
+}
+
+dependencies {
+    implementation(project(":common"))
+    implementation(platform(libs.spring.boot.bom))
+    implementation(libs.spring.boot.starter.webmvc)
+    implementation(libs.spring.boot.starter.flyway)
+    implementation(libs.mybatis.spring.boot.starter)
+
+    runtimeOnly(libs.h2)
+    runtimeOnly(libs.mysqlConnectorJ)
+    runtimeOnly(libs.flywayMysql)
+
+    testImplementation(libs.spring.boot.starter.test)
+    testRuntimeOnly(libs.junit.platform.launcher)
+}
+
+springBoot {
+    mainClass.set("com.center.island.IslandApplication")
+}
+```
+
+- 使用 `java` + `org.springframework.boot` 插件，Boot 自动创建 `bootRun` / `bootJar`，
+  不再需要 `application` 插件。
+- 版本用 Gradle 原生 BOM（`platform(libs.spring.boot.bom)`），不引入
+  `io.spring.dependency-management`。
+- `h2`、`mysqlConnectorJ`、`flywayMysql` 是无版本目录条目，版本由 BOM 决定。
+
 ---
 
 ## 4. 依赖版本目录
@@ -237,16 +273,29 @@ import com.center.common.Friend;
 ```toml
 [versions]
 guava = "33.5.0-jre"
-junit = "6.0.1"
+junit = "6.0.3"
 kotlin = "2.0.21"
+spring-boot = "4.1.2"
+mybatis-spring-boot = "4.1.0"
 
 [libraries]
 guava = { module = "com.google.guava:guava", version.ref = "guava" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junit" }
 
+spring-boot-bom = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
+spring-boot-starter-webmvc = { module = "org.springframework.boot:spring-boot-starter-webmvc", version.ref = "spring-boot" }
+spring-boot-starter-flyway = { module = "org.springframework.boot:spring-boot-starter-flyway", version.ref = "spring-boot" }
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test", version.ref = "spring-boot" }
+mybatis-spring-boot-starter = { module = "org.mybatis.spring.boot:mybatis-spring-boot-starter", version.ref = "mybatis-spring-boot" }
+
+h2.module = "com.h2database:h2"
+mysqlConnectorJ.module = "com.mysql:mysql-connector-j"
+flywayMysql.module = "org.flywaydb:flyway-mysql"
+
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
 ```
 
 用法：
@@ -265,6 +314,8 @@ dependencies {
 
 说明：`junit-jupiter` 与 `junit-platform-launcher` 共用 `junit` 版本（JUnit 6 起平台与
 Jupiter 同版本）。新增依赖或插件时先在此登记，避免版本散落在各应用脚本里。
+
+`h2`、`mysqlConnectorJ`、`flywayMysql` 是无版本条目，版本由 Spring Boot BOM 决定。
 
 ---
 
@@ -302,3 +353,4 @@ org.gradle.configuration-cache=true
 | 依赖 / 插件版本 | `gradle/libs.versions.toml`（应用里通过 `libs.*` / `alias(libs.plugins.*)` 引用） |
 | 测试依赖 | 各应用自行声明（通过 `libs.*` 引用版本） |
 | JDK | 21（各应用声明，foojay 自动补齐） |
+| Spring Boot 应用 | `java` + `org.springframework.boot` 插件，使用 `bootRun` / `bootJar` |
