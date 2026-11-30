@@ -1,4 +1,4 @@
-package com.center.common;
+package com.anetar.common;
 
 public class Friend {
 

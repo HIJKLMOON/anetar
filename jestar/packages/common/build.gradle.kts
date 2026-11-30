@@ -10,7 +10,7 @@ plugins {
     `java-library`
 }
 
-group = "com.center"
+group = "com.anetar"
 version = "1.0.0"
 
 dependencies {

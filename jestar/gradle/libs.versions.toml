@@ -7,6 +7,7 @@ junit = "6.0.3"
 kotlin = "2.0.21"
 spring-boot = "4.1.2"
 mybatis-spring-boot = "4.1.0"
+spring-ai = "2.0.1"
 
 [libraries]
 guava = { module = "com.google.guava:guava", version.ref = "guava" }
@@ -20,8 +21,32 @@ spring-boot-starter-validation = { module = "org.springframework.boot:spring-boo
 spring-boot-starter-flyway = { module = "org.springframework.boot:spring-boot-starter-flyway", version.ref = "spring-boot" }
 spring-boot-starter-security = { module = "org.springframework.boot:spring-boot-starter-security", version.ref = "spring-boot" }
 spring-boot-starter-oauth2-resource-server = { module = "org.springframework.boot:spring-boot-starter-oauth2-resource-server", version.ref = "spring-boot" }
+spring-boot-starter-batch-jdbc = { module = "org.springframework.boot:spring-boot-starter-batch-jdbc", version.ref = "spring-boot" }
+spring-boot-starter-data-jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa", version.ref = "spring-boot" }
+spring-boot-starter-data-redis = { module = "org.springframework.boot:spring-boot-starter-data-redis", version.ref = "spring-boot" }
+spring-boot-starter-integration = { module = "org.springframework.boot:spring-boot-starter-integration", version.ref = "spring-boot" }
+spring-boot-starter-jdbc = { module = "org.springframework.boot:spring-boot-starter-jdbc", version.ref = "spring-boot" }
+spring-boot-starter-kafka = { module = "org.springframework.boot:spring-boot-starter-kafka", version.ref = "spring-boot" }
+spring-boot-starter-websocket = { module = "org.springframework.boot:spring-boot-starter-websocket", version.ref = "spring-boot" }
 spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test", version.ref = "spring-boot" }
 spring-boot-webmvc-test = { module = "org.springframework.boot:spring-boot-webmvc-test", version.ref = "spring-boot" }
+
+# 测试 starter：不能与上面的 spring-boot-starter-* 共用前缀（同名前缀会让版本目录生成访问器失败），
+# 因此统一放在 spring-boot-test-* 命名空间下
+spring-boot-test-batch-jdbc = { module = "org.springframework.boot:spring-boot-starter-batch-jdbc-test", version.ref = "spring-boot" }
+spring-boot-test-data-jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa-test", version.ref = "spring-boot" }
+spring-boot-test-data-redis = { module = "org.springframework.boot:spring-boot-starter-data-redis-test", version.ref = "spring-boot" }
+spring-boot-test-flyway = { module = "org.springframework.boot:spring-boot-starter-flyway-test", version.ref = "spring-boot" }
+spring-boot-test-jdbc = { module = "org.springframework.boot:spring-boot-starter-jdbc-test", version.ref = "spring-boot" }
+spring-boot-test-kafka = { module = "org.springframework.boot:spring-boot-starter-kafka-test", version.ref = "spring-boot" }
+spring-boot-test-restdocs = { module = "org.springframework.boot:spring-boot-starter-restdocs", version.ref = "spring-boot" }
+spring-boot-test-security = { module = "org.springframework.boot:spring-boot-starter-security-test", version.ref = "spring-boot" }
+spring-boot-test-webmvc = { module = "org.springframework.boot:spring-boot-starter-webmvc-test", version.ref = "spring-boot" }
+spring-boot-test-websocket = { module = "org.springframework.boot:spring-boot-starter-websocket-test", version.ref = "spring-boot" }
+
+# Spring AI：starter 版本由 spring-ai-bom 管理
+spring-ai-bom = { module = "org.springframework.ai:spring-ai-bom", version.ref = "spring-ai" }
+springAiToolSearchAdvisor.module = "org.springframework.ai:spring-ai-starter-tool-search-advisor"
 
 # MyBatis
 mybatis-spring-boot-starter = { module = "org.mybatis.spring.boot:mybatis-spring-boot-starter", version.ref = "mybatis-spring-boot" }
@@ -30,6 +55,22 @@ mybatis-spring-boot-starter = { module = "org.mybatis.spring.boot:mybatis-spring
 h2.module = "com.h2database:h2"
 mysqlConnectorJ.module = "com.mysql:mysql-connector-j"
 flywayMysql.module = "org.flywaydb:flyway-mysql"
+kafkaStreams.module = "org.apache.kafka:kafka-streams"
+springBootDevtools.module = "org.springframework.boot:spring-boot-devtools"
+
+# Spring Integration：版本由 spring-integration-bom（随 Spring Boot BOM 导入）管理
+springIntegrationHttp.module = "org.springframework.integration:spring-integration-http"
+springIntegrationJdbc.module = "org.springframework.integration:spring-integration-jdbc"
+springIntegrationJpa.module = "org.springframework.integration:spring-integration-jpa"
+springIntegrationKafka.module = "org.springframework.integration:spring-integration-kafka"
+springIntegrationRedis.module = "org.springframework.integration:spring-integration-redis"
+springIntegrationStomp.module = "org.springframework.integration:spring-integration-stomp"
+springIntegrationWebsocket.module = "org.springframework.integration:spring-integration-websocket"
+springIntegrationTest.module = "org.springframework.integration:spring-integration-test"
+
+# Spring Security / Spring REST Docs：版本由对应 BOM（随 Spring Boot BOM 导入）管理
+springSecurityMessaging.module = "org.springframework.security:spring-security-messaging"
+springRestdocsMockmvc.module = "org.springframework.restdocs:spring-restdocs-mockmvc"
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

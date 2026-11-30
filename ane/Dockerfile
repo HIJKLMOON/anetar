@@ -20,10 +20,8 @@
 FROM debian:bookworm-slim AS toolchain
 
 ARG FNM_VERSION=1.39.0
-# 留空则读取 .node-version
-ARG NODE_VERSION=
-# 可选：Node 下载镜像，例如 https://npmmirror.com/mirrors/node
-ARG NODE_DIST_MIRROR=
+ARG NODE_VERSION=24
+ARG NODE_DIST_MIRROR=https://npmmirror.com/mirrors/node
 
 ENV FNM_DIR=/usr/local/share/fnm
 ENV PNPM_HOME=/pnpm
@@ -36,13 +34,13 @@ RUN set -eux; \
     apt-get install -y --no-install-recommends ca-certificates curl git unzip; \
     rm -rf /var/lib/apt/lists/*; \
     case "$(dpkg --print-architecture)" in \
-      amd64) fnm_asset=fnm-linux ;; \
-      arm64) fnm_asset=fnm-arm64 ;; \
-      *) echo "unsupported arch: $(dpkg --print-architecture)" >&2; exit 1 ;; \
+    amd64) fnm_asset=fnm-linux ;; \
+    arm64) fnm_asset=fnm-arm64 ;; \
+    *) echo "unsupported arch: $(dpkg --print-architecture)" >&2; exit 1 ;; \
     esac; \
     curl -fsSL \
-      "https://github.com/Schniz/fnm/releases/download/v${FNM_VERSION}/${fnm_asset}.zip" \
-      -o /tmp/fnm.zip; \
+    "https://github.com/Schniz/fnm/releases/download/v${FNM_VERSION}/${fnm_asset}.zip" \
+    -o /tmp/fnm.zip; \
     unzip -q /tmp/fnm.zip -d /usr/local/bin; \
     chmod +x /usr/local/bin/fnm; \
     rm -f /tmp/fnm.zip; \
@@ -140,8 +138,8 @@ COPY --from=builder /app/apps/${APP}/public         ./apps/${APP}/public
 COPY --from=builder /app/apps/${APP}/next.config.js ./apps/${APP}/next.config.js
 
 RUN groupadd --system --gid 1001 nodejs \
- && useradd  --system --uid 1001 --gid nodejs nextjs \
- && chown -R nextjs:nodejs /app
+    && useradd  --system --uid 1001 --gid nodejs nextjs \
+    && chown -R nextjs:nodejs /app
 USER nextjs
 
 EXPOSE 8000
