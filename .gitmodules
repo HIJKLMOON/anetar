@@ -21,3 +21,4 @@
 [submodule "ane/apps/vuele"]
 	path = ane/apps/vuele
 	url = git@github.com:HIJKLMOON/vuele.git
+	branch = main
