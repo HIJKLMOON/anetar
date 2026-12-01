@@ -6,6 +6,9 @@ allowBuilds:
   unrs-resolver: true
   sharp: false
 
+minimumReleaseAge: 0
+trustLockfile: true
+
 catalog:
   "@ant-design/icons": 6.3.4
   "@babel/core": 8.0.7
