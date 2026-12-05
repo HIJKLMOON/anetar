@@ -22,3 +22,7 @@
 	path = ane/apps/vuele
 	url = git@github.com:HIJKLMOON/vuele.git
 	branch = main
+[submodule "guitar/apps/ferryboat"]
+	path = guitar/apps/ferryboat
+	url = git@github.com:HIJKLMOON/ferryboat.git
+	branch = main
